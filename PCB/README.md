@@ -1,4 +1,4 @@
-# FLOW PCB — prototype manufacturing files (2026-12-02)
+# FLOW PCB — All files untested but available for access #
 
 **Status: PRELIMINARY / NOT HARDWARE VALIDATED. Do not treat this revision as manufacturing-approved.**
 
