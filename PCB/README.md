@@ -1,0 +1,34 @@
+# FLOW PCB — prototype manufacturing files (2026-12-02)
+
+**Status: PRELIMINARY / NOT HARDWARE VALIDATED. Do not treat this revision as manufacturing-approved.**
+
+These files were exported from EasyEDA Standard for the FLOW Raspberry Pi 3B+ HAT. The original export was dated 2 December 2026.
+
+## Available in this repository
+
+- [FLOW-BOM.csv](Manufacturing/2026-12-02/FLOW-BOM.csv) — normalized UTF-8 CSV based on the original EasyEDA BOM export.
+- [FLOW-PickAndPlace.csv](Manufacturing/2026-12-02/FLOW-PickAndPlace.csv) — normalized UTF-8 CSV based on the original EasyEDA component placement export.
+
+**Not yet included:** the original Gerber ZIP and board-layout PDF. These have been reviewed as local attachments but the GitHub connection did not support transferring those binary files. Editable EasyEDA schematic and PCB JSON sources were not provided.
+
+## Preliminary file review
+
+- BOM: 12 line items covering 17 individually placed components.
+- Placement: 17 designators; all match the BOM, with no missing or duplicate placement designators.
+- Placement sides: 16 top-side components and the 40-pin GPIO connector (J1) indicated on the bottom side.
+- Gerber ZIP (reviewed separately): ZIP integrity passes; expected top/bottom copper, silkscreen, solder mask, top paste, drill, and outline files are present.
+- Board outline from Gerber: approximately 65 × 56 mm. Drill output contains four corner non-plated holes, two other 3 mm non-plated holes, plated vias, and through-hole header/connector drill positions.
+- The SGP40 (U5) is present in BOM and placement; its BOM unit price is blank.
+
+## Checks required before fabrication/assembly
+
+1. **Verify Raspberry Pi 3B+ GPIO alignment and J1 socket mounting orientation.** The placement file specifies bottom-side assembly, which can be intentional, but must agree with physical stacking and the enclosure. Confirm that the female 2×20 connector mates with the correct Pi pins and is the correct board-side orientation.
+2. **Validate the actual schematic against every sensor/amp datasheet**, particularly SGP40 VDD/VDDH supply, series resistor and decoupling, and MAX98357A wiring. Neither a schematic nor editable PCB source was supplied, so electrical correctness cannot be established from these manufacturing exports alone.
+3. **Run EasyEDA ERC/DRC on the final source design**, verify no unconnected nets, proper power and ground connectivity, trace/clearance, silkscreen and hole-to-copper constraints.
+4. **Confirm solder assembly scope and polarity/rotation in PCBWay preview** (through-hole J1/CN1 versus SMD parts). PCBWay may require manual assembly or different data for through-hole parts.
+5. **Check U1 manufacturer and exact part identity**: BOM labels SHT40-N-NF as Nyfea, which must be checked against the part listing and performance expectations.
+6. **Check BOM supplier availability and price**: SGP40 price is blank, and cost/stock data can change.
+7. **Confirm board outline, mounting hole locations, cutouts and Z-clearance with Onshape CAD** before manufacture.
+8. Compare PCBWay's parsed Gerber, BOM and CPL previews with the physical layout, including layer orientation and component footprint/pad-1 markings.
+
+This is a **file-level consistency inspection**, not a schematic sign-off, electrical validation, manufacturing certification, or confirmation of fit.
