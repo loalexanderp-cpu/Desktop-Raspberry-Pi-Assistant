@@ -1,8 +1,8 @@
 # FLOW — A Smarter Desktop Companion
 
-FLOW is an open-source desktop companion built around a **Raspberry Pi 3 B+**, a **5-inch capacitive touchscreen**, a custom PCB and a 3D-printed enclosure. It combines music, synchronized lyrics, environmental monitoring and everyday desk tools in one customizable device.
+FLOW is an open-source desktop companion built around a Raspberry Pi 3 B+, a 5-inch capacitive touchscreen, a custom PCB and a 3D-printed case. It adds music, synchronized lyrics, environmental monitoring and desk tools in one customisable device made for hobbyists to build.
 
-Designed for **Hack Club Fabricate**, FLOW is a work in progress: the enclosure and PCB have been designed, while manufacturing, assembly, software integration and physical testing are still in progress.
+Designed for **Hack Club Fabricate**, FLOW is currently a work progress: the enclosure and PCB have been designed, while the full build is still incomplete.
 
 ![FLOW enclosure design](image.png)
 
@@ -15,9 +15,7 @@ Designed for **Hack Club Fabricate**, FLOW is a work in progress: the enclosure 
 | **Desk tools** | Clock, alarms, timers, stopwatch and customizable home dashboard |
 | **Hardware** | 5-inch capacitive touchscreen, integrated speaker, custom Pi HAT and automatic brightness adjustment |
 
-Features listed here are **planned or under development**, not a claim that they have all been hardware-tested.
-
-## Explore the project
+## File Directories 
 
 | Folder / file | What's inside |
 | --- | --- |
@@ -27,13 +25,13 @@ Features listed here are **planned or under development**, not a claim that they
 | [JOURNAL.md](JOURNAL.md) | Design decisions, iterations and progress notes |
 | [BOM](BOM) | General project bill-of-materials notes (the **PCB assembly BOM** lives in the PCB folder) |
 
-**Onshape CAD:** [View the FLOW enclosure design](https://cad.onshape.com/documents/a19923de93e3a9ce58d0ade5/w/db23f46e2ba1acf90eaa3629/e/1d0bf7d095fbe5013d2740b2)
+**Onshape CAD:** [View the FLOW Case Design](https://cad.onshape.com/documents/a19923de93e3a9ce58d0ade5/w/db23f46e2ba1acf90eaa3629/e/1d0bf7d095fbe5013d2740b2)
 
 ## Hardware design
 
-The custom **two-layer Raspberry Pi HAT** is intended to keep the sensors and speaker connection on one compact board instead of relying on loose wiring.
+FLOW uses a custom two-layer PCB designed in the layout of a Raspberry Pi Hat and is intended to keep the sensors and speaker connection on one board instead of relying on loose wiring.
 
-The PCB includes an **SHT40 temperature/humidity sensor**, **VEML7700 ambient-light sensor**, **SGP40 air-quality sensor**, and **MAX98357A I²S amplifier**. A bottom-mounted 40-pin female connector connects the HAT to the Raspberry Pi.
+The PCB includes an SHT40 temperature/humidity sensor, VEML7700 ambient-light sensor, SGP40 air-quality sensor, and MAX98357A I²S amplifier. A 40-pin female connector connects the HAT to the Raspberry Pi on the bottom.
 
 The [PCB folder](PCB/README.md) has the PCB design files and remaining pre-manufacturing checks. **Do not treat the current files as fully validated production designs.**
 
@@ -44,7 +42,7 @@ The enclosure was designed in Onshape and can be viewed or edited to your liking
 
 ## Software
 
-The interface is being developed in **Python with Qt/QML**, with a desktop emulator for testing before deployment to the Raspberry Pi. The intended experience includes music, lyric display, light effects, a dashboard and productivity features.
+The interface is being developed in **Python with Qt/QML**, with a desktop emulator for testing before bringing it to the Raspberry Pi. The intended build includes music, lyric display, light effects, a dashboard and productivity features.
 
 See [Program Files/README.md](Program%20Files/README.md) for the current software files and setup information.
 
@@ -55,10 +53,10 @@ See [Program Files/README.md](Program%20Files/README.md) for the current softwar
 | Requirements and initial hardware concept | Complete |
 | Enclosure CAD | Complete |
 | PCB layout | Complete |
-| PCB fabrication and assembly | Pending verification / manufacturer confirmation |
+| PCB fabrication and assembly | In discussion with PCBWay|
 | Software development | In progress |
 | Hardware integration and testing | Not yet completed |
-| Fabricate submission | In preparation |
+| Fabricate submission | Complete |
 
 ## Open-source project
 
