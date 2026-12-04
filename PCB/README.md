@@ -9,6 +9,7 @@ This folder holds the **current PCB design exports** for FLOW, a Raspberry Pi 3 
 | File | Purpose |
 | --- | --- |
 | [Editable schematic](Revisions/r1.2-2026-12-04/Source/FLOW-Schematic.json) | EasyEDA schematic JSON |
+| [Editable PCB layout](Revisions/r1.2-2026-12-04/Source/FLOW-PCB.json) | EasyEDA PCB design JSON |
 | [Gerber files](Revisions/r1.2-2026-12-04/Manufacturing/FLOW-Gerber.zip) | Board fabrication layers and drill files |
 | [Bill of materials](Revisions/r1.2-2026-12-04/Manufacturing/FLOW-BOM.csv) | Component list for assembly |
 | [Pick-and-place](Revisions/r1.2-2026-12-04/Manufacturing/FLOW-PickAndPlace.csv) | Component locations, orientations and sides |
@@ -16,7 +17,7 @@ This folder holds the **current PCB design exports** for FLOW, a Raspberry Pi 3 
 
 All currently published files are grouped in **[Revisions/r1.2-2026-12-04](Revisions/r1.2-2026-12-04)**. Older exports were removed from the active repository tree to avoid accidental manufacturing with outdated files; they remain accessible in earlier Git commits.
 
-**Still missing:** the matching **editable PCB layout JSON** for r1.2. The schematic JSON and Gerber ZIP are not substitutes for that file.
+**Editable source files complete:** the schematic and PCB layout JSON are both included. The PCB source has been parsed successfully, but agreement with the committed Gerbers and fabrication readiness still require final checking.
 
 ## PCB hardware
 
@@ -31,10 +32,10 @@ The BOM and pick-and-place files contain 17 components across 12 BOM line items.
 
 ## Before placing a PCBWay order
 
-1. Confirm that the **VEML7700 ground (U2 pad 3)** is electrically tied to GND; an earlier board source showed a separate net called `U2_3`.
+1. **Ground-net review:** The new PCB JSON assigns VEML7700 U2 pad 3, SGP40 U5 ground pads, and MAX98357A U3 ground pads to `GND`, resolving the earlier source net-name concern. Confirm their actual routed electrical continuity in EasyEDA; assigned net names alone do not prove the board has no opens.
 2. Verify that the bottom-mounted J1 connector mates correctly with the Pi, especially physical pin 1 and all power pins.
 3. Run **ERC and DRC**, check all connections and repour ground copper in EasyEDA.
-4. Export the matching editable PCB JSON, plus fresh Gerbers/BOM/CPL if corrections were made.
+4. Compare the current PCB JSON with the committed Gerbers; re-export Gerbers/BOM/CPL if any PCB changes were made after those manufacturing files were generated.
 5. Review PCBWay's Gerber and assembly previews and confirm this revision supersedes every earlier order upload.
 
 ## Assembly guidance
