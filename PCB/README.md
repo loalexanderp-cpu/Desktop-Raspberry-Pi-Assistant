@@ -9,7 +9,13 @@ These files were exported from EasyEDA Standard for the FLOW Raspberry Pi 3B+ HA
 - [FLOW-BOM.csv](Manufacturing/2026-12-02/FLOW-BOM.csv) — normalized UTF-8 CSV based on the original EasyEDA BOM export.
 - [FLOW-PickAndPlace.csv](Manufacturing/2026-12-02/FLOW-PickAndPlace.csv) — normalized UTF-8 CSV based on the original EasyEDA component placement export.
 
-**Not yet included:** the original Gerber ZIP and board-layout PDF. These have been reviewed as local attachments but the GitHub connection did not support transferring those binary files. Editable EasyEDA schematic and PCB JSON sources were not provided.
+The [Gerber ZIP](Manufacturing/2026-12-02/FLOW-Gerber.zip) and [PCB layout PDF](Manufacturing/2026-12-02/FLOW-PCB-Layout.pdf) are also available.
+
+**Editable EasyEDA source files (exported 4 December 2026):**
+- [FLOW-Schematic-2026-12-04.json](Source/FLOW-Schematic-2026-12-04.json)
+- [FLOW-PCB-2026-12-04.json](Source/FLOW-PCB-2026-12-04.json)
+
+These source exports are two days later than the manufacturing exports. Component designators match, but complete artwork/electrical equivalence to the 2 December Gerbers is not established. Re-export manufacturing outputs from the final reviewed source if any changes were made.
 
 ## Preliminary file review
 
@@ -23,7 +29,7 @@ These files were exported from EasyEDA Standard for the FLOW Raspberry Pi 3B+ HA
 ## Checks required before fabrication/assembly
 
 1. **Verify Raspberry Pi 3B+ GPIO alignment and J1 socket mounting orientation.** The placement file specifies bottom-side assembly, which can be intentional, but must agree with physical stacking and the enclosure. Confirm that the female 2×20 connector mates with the correct Pi pins and is the correct board-side orientation.
-2. **Validate the actual schematic against every sensor/amp datasheet**, particularly SGP40 VDD/VDDH supply, series resistor and decoupling, and MAX98357A wiring. Neither a schematic nor editable PCB source was supplied, so electrical correctness cannot be established from these manufacturing exports alone.
+2. **Complete full schematic audit against every device datasheet.** The SGP40's 4.7 Ω series VDD resistor and supply decoupling are consistent with Sensirion's reference circuit. MAX98357A, SHT40, VEML7700 and full GPIO mapping still require validation.
 3. **Run EasyEDA ERC/DRC on the final source design**, verify no unconnected nets, proper power and ground connectivity, trace/clearance, silkscreen and hole-to-copper constraints.
 4. **Confirm solder assembly scope and polarity/rotation in PCBWay preview** (through-hole J1/CN1 versus SMD parts). PCBWay may require manual assembly or different data for through-hole parts.
 5. **Check U1 manufacturer and exact part identity**: BOM labels SHT40-N-NF as Nyfea, which must be checked against the part listing and performance expectations.
