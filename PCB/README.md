@@ -26,11 +26,23 @@ These source exports are two days later than the manufacturing exports. Componen
 - Board outline from Gerber: approximately 65 × 56 mm. Drill output contains four corner non-plated holes, two other 3 mm non-plated holes, plated vias, and through-hole header/connector drill positions.
 - The SGP40 (U5) is present in BOM and placement; its BOM unit price is blank.
 
-## CRITICAL: Raspberry Pi GPIO header pinout mismatch — HOLD MANUFACTURE
+## GPIO connector orientation — corrected review
 
-The exported PCB footprint for J1 has **pad 1 on GND, pad 39 on 3V3 and pad 40 on 5V**. A standard Raspberry Pi 3B+ physical 40-pin header instead uses **pin 1 = 3V3, pin 39 = GND, pin 40 = GPIO21**, so the supplied electrical mapping is **not a standard GPIO pinout as numbered**. The mismatch appears in the schematic too. **Do not order/assemble/plug the PCB into a Raspberry Pi until the complete 40-pin net mapping, board face, and orientation have been corrected and reverified.** This could damage the Pi and connected components.
+**Correction to earlier review:** J1 is a **bottom-mounted** 2×20 socket with the pin sequence reversed along the connector compared with the Raspberry Pi top-side pin numbers. It is incorrect to compare equal pad numbers directly. Mapping the actual PCB footprint positions to the intended Pi header orientation gives:
 
-The 4 December editable source files must be treated as unapproved prototype data. Also verify whether the 2 December manufacturing files share this issue; matching source timestamps is not enough.
+| J1 PCB pad | Pi physical pin | PCB net | Expected Pi signal |
+| --- | --- | --- | --- |
+| 39 | 1 | 3V3 | 3V3 |
+| 40 | 2 | 5V | 5V |
+| 37 | 3 | SDA | I²C SDA |
+| 38 | 4 | 5V | 5V |
+| 35 | 5 | SCL | I²C SCL |
+| 36 | 6 | GND | GND |
+| 23 | 17 | 3V3 | 3V3 |
+| 1 | 39 | GND | GND |
+| 2 | 40 | U3_1 | GPIO21 (user signal) |
+
+The inspected electrical assignments are **consistent with the reversed physical header mapping**. The previous critical mismatch warning was incorrect and has been withdrawn. Before plugging into a Raspberry Pi, still verify pin-1 position and the real mating face/height in the physical assembly, and complete ERC/DRC and circuit-level validation.
 
 ## Checks required before fabrication/assembly
 
