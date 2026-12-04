@@ -77,10 +77,10 @@ All costs are in AUD. The custom PCB cost includes fabrication, components, and 
 | DSI Ribbon Cable | [Amazon](https://www.amazon.com.au/dp/B0FH6ZCB12) | $14.12 | Uxcell | Display | 1 |
 | M2.5 Screws and Standoffs | [Amazon](https://www.amazon.com.au/dp/B0FWKV2F2B) | $13.87 | Cryfokt | Fastener | 1 |
 | Double Sided Tape | [Amazon](https://www.amazon.com.au/dp/B077M3P7KX) | $3.40 | Sellotape | Fastener | 1 |
-| Custom Assembled PCB | [PCBWay](https://www.pcbway.com/) | $51.46 | FLOW r1.2 | PCB | 1 |
+| Custom Assembled PCB | [PCBWay](https://www.pcbway.com/) | $104.34 | FLOW | PCB | 1 |
 | 3D-printed FLOW Enclosure | [CAD files](CAD%20Assembly%20Files) | N/A | Onshape STL | Structure | 1 |
 | Shipping (all suppliers) | — | $19.85 | — | Shipping | 1 |
 | Rubber Padding (Optional) | [Amazon](https://www.amazon.com.au/dp/B00V7UD8ZQ) | $6.65 | Scotch | Structure | 1 |
-| **Required subtotal** | | **$272.06** | | | |
+| **Required subtotal** | | **$331.95** | | | |
 | **Optional extras** | | **$6.65** | | | |
-| **Total including options** | | **$278.71** | | | |
+| **Total including options** | | **$338.24** | | | |
