@@ -1,6 +1,6 @@
 # FLOW — A Smarter Desktop Companion
 
-FLOW is an open-source desktop companion built around a **Raspberry Pi 3 B+**, a **5-inch touchscreen**, a custom PCB and a 3D-printed enclosure. It brings together music, synchronized lyrics, environmental monitoring and everyday desk tools in one customizable device.
+FLOW is an open-source desktop companion built around a **Raspberry Pi 3 B+**, a **5-inch capacitive touchscreen**, a custom PCB and a 3D-printed enclosure. It combines music, synchronized lyrics, environmental monitoring and everyday desk tools in one customizable device.
 
 Designed for **Hack Club Fabricate**, FLOW is a work in progress: the enclosure and PCB have been designed, while manufacturing, assembly, software integration and physical testing are still in progress.
 
@@ -35,9 +35,11 @@ The custom **two-layer Raspberry Pi HAT** is intended to keep the sensors and sp
 
 The PCB includes an **SHT40 temperature/humidity sensor**, **VEML7700 ambient-light sensor**, **SGP40 air-quality sensor**, and **MAX98357A I²S amplifier**. A bottom-mounted 40-pin female connector connects the HAT to the Raspberry Pi.
 
-The [PCB folder](PCB/README.md) explains the revision history and remaining pre-manufacturing checks. **Do not treat the current files as fully validated production designs.**
+The [PCB folder](PCB/README.md) has the PCB design files and remaining pre-manufacturing checks. **Do not treat the current files as fully validated production designs.**
 
-The enclosure was designed in Onshape and can be viewed or adapted using the linked CAD files.
+<img width="1106" height="936" alt="image" src="https://github.com/user-attachments/assets/e9b22636-1c78-4117-847e-b7aaa70afc78" />
+
+The enclosure was designed in Onshape and can be viewed or edited to your liking using the linked CAD files.
 
 ## Software
 
@@ -59,4 +61,4 @@ See [Program Files/README.md](Program%20Files/README.md) for the current softwar
 
 ## Open-source project
 
-The project files are shared so others can learn from the design and follow its development. See [LICENSE](LICENSE) for the repository's license terms.
+This project file is intended to be open-source and built as a Hack Club Fabricate project and are shared so others can learn from the design, follow its development, and build it themselves. See [LICENSE](LICENSE) for the repository's license terms.
