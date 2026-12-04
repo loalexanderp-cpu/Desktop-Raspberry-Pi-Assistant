@@ -1,51 +1,44 @@
 # FLOW PCB
 
-This folder contains the editable EasyEDA designs, manufacturing exports and PCB drawings for the FLOW Raspberry Pi 3B+ HAT.
+This folder holds the **current PCB design exports** for FLOW, a Raspberry Pi 3 B+ desktop companion with onboard sensors and an audio amplifier.
 
-> **Prototype status:** These files are provided for documentation and review. They have **not** been fully electrically validated or approved for production. Use the same revision's files together; do not mix exports between revisions.
+> **Prototype — not electrically validated.** Do not treat these files as production-approved. Confirm the design in EasyEDA and PCBWay's previews before fabrication or assembly.
 
-## Start here — latest revision
-
-**[Revision 1.2 — 4 December 2026](Revisions/r1.2-2026-12-04)**
+## Current files — r1.2 (4 December 2026)
 
 | File | Purpose |
 | --- | --- |
-| [Schematic JSON](Revisions/r1.2-2026-12-04/Source/FLOW-Schematic.json) | Editable EasyEDA schematic |
-| [Gerber ZIP](Revisions/r1.2-2026-12-04/Manufacturing/FLOW-Gerber.zip) | PCB fabrication layers and drill files |
-| [BOM CSV](Revisions/r1.2-2026-12-04/Manufacturing/FLOW-BOM.csv) | Component list for assembly |
-| [Pick-and-place CSV](Revisions/r1.2-2026-12-04/Manufacturing/FLOW-PickAndPlace.csv) | Component coordinates, rotations and sides |
-| [PCB layout PDF](Revisions/r1.2-2026-12-04/Documentation/FLOW-PCB-Layout.pdf) | Visual layout reference |
+| [Editable schematic](Revisions/r1.2-2026-12-04/Source/FLOW-Schematic.json) | EasyEDA schematic JSON |
+| [Gerber files](Revisions/r1.2-2026-12-04/Manufacturing/FLOW-Gerber.zip) | Board fabrication layers and drill files |
+| [Bill of materials](Revisions/r1.2-2026-12-04/Manufacturing/FLOW-BOM.csv) | Component list for assembly |
+| [Pick-and-place](Revisions/r1.2-2026-12-04/Manufacturing/FLOW-PickAndPlace.csv) | Component locations, orientations and sides |
+| [PCB layout drawing](Revisions/r1.2-2026-12-04/Documentation/FLOW-PCB-Layout.pdf) | Visual reference for the layout |
 
-**Missing from revision 1.2:** a matching *editable PCB layout JSON* was not supplied. The latest editable PCB JSON in the repository is from **revision 1.1**, and **must not be assumed to match revision 1.2 manufacturing outputs**.
+All currently published files are grouped in **[Revisions/r1.2-2026-12-04](Revisions/r1.2-2026-12-04)**. Older exports were removed from the active repository tree to avoid accidental manufacturing with outdated files; they remain accessible in earlier Git commits.
 
-The December 4 Gerber ZIP and drawing were originally uploaded into the root of `PCB/` and are now filed with r1.2 by filename/date. **Their exact match to the r1.2 BOM and schematic has not been verified.** Confirm in EasyEDA/PCBWay previews before use.
+**Still missing:** the matching **editable PCB layout JSON** for r1.2. The schematic JSON and Gerber ZIP are not substitutes for that file.
 
-## Revision history
+## PCB hardware
 
-| Revision | Contents | Notes |
-| --- | --- | --- |
-| [r1.2 — 2026-12-04](Revisions/r1.2-2026-12-04) | Schematic, Gerbers, BOM, CPL, layout PDF | Most recent uploaded export set; editable PCB JSON missing |
-| [r1.1 — 2026-12-04](Revisions/r1.1-2026-12-04) | Schematic, PCB JSON, BOM, CPL | Ground corrections reported; no matching Gerber ZIP archived |
-| [Early source — 2026-12-04](Revisions/early-source-2026-12-04) | Schematic and PCB JSON | Initial editable source snapshot |
-| [r1.0 — 2026-12-02](Revisions/r1.0-2026-12-02) | Gerbers, BOM, CPL, layout PDF | Earlier manufacturing export; **obsolete** |
+- Raspberry Pi 3 B+ HAT connection via a **bottom-mounted 2×20 female GPIO socket (J1)**
+- **SHT40** temperature/humidity sensor
+- **VEML7700** ambient light sensor
+- **SGP40** VOC air-quality sensor
+- **MAX98357A** I²S audio amplifier
+- Through-hole **JST-PH 2-pin speaker connector (CN1)**
 
-All previous filenames and revisions remain recoverable through Git history. The folder paths have been reorganized for easier browsing.
+The BOM and pick-and-place files contain 17 components across 12 BOM line items. This file-level match does not prove electrical correctness.
 
-## Before ordering or assembling
+## Before placing a PCBWay order
 
-1. Open the **latest schematic and matching PCB design in EasyEDA**, check every power/ground net, and run the electrical and design-rule checks (ERC/DRC).
-2. **Verify the VEML7700 (U2) ground connection.** An earlier PCB source assigned its ground pad to `U2_3` rather than `GND`. It has not been demonstrated that this is corrected in r1.2.
-3. Confirm the **bottom-mounted J1 40-pin socket** mates with the Raspberry Pi in the intended orientation, with pin 1, 3.3 V, 5 V and ground correctly aligned.
-4. Repour copper fills and export a **fresh, consistent** set of Gerbers/BOM/pick-and-place data from the final design. Check PCBWay's fabrication and assembly previews.
-5. Ensure PCBWay has acknowledged that the new manufacturing files **replace the previous version** before approving production.
+1. Confirm that the **VEML7700 ground (U2 pad 3)** is electrically tied to GND; an earlier board source showed a separate net called `U2_3`.
+2. Verify that the bottom-mounted J1 connector mates correctly with the Pi, especially physical pin 1 and all power pins.
+3. Run **ERC and DRC**, check all connections and repour ground copper in EasyEDA.
+4. Export the matching editable PCB JSON, plus fresh Gerbers/BOM/CPL if corrections were made.
+5. Review PCBWay's Gerber and assembly previews and confirm this revision supersedes every earlier order upload.
 
-The BOM and pick-and-place exports in r1.2 contain 17 placements across 12 BOM line items. This is a file consistency check, **not** confirmation that the board will work or is safe to power.
+## Assembly guidance
 
-## Assembly notes
+Install the **J1 female header on the underside** of the PCB. Confirm whether PCBWay will assemble the through-hole J1 and CN1 connectors. Observe IC orientation and manufacturer handling requirements; keep the SHT40 and SGP40 sensor openings free of flux and contamination. Do not substitute parts without approval.
 
-- The ICs and sensors are on the top side; the **J1 2×20 female GPIO socket is bottom-mounted**.
-- **CN1** is a through-hole JST-PH 2-pin connector for the speaker; check whether through-hole installation is included in the assembly quote.
-- Sensitive devices include **SHT40, VEML7700, MAX98357A and SGP40**. Ask the assembler to observe correct orientation and device-specific handling requirements, especially keeping sensor ports free of flux and contamination.
-- Do not approve substitutions or unusual component orientations without checking the manufacturer part numbers and footprints.
-
-For the overall project, see the [main README](../../README.md).
+[Back to the FLOW project README](../../README.md)
