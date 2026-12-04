@@ -44,6 +44,17 @@ These source exports are two days later than the manufacturing exports. Componen
 
 The inspected electrical assignments are **consistent with the reversed physical header mapping**. The previous critical mismatch warning was incorrect and has been withdrawn. Before plugging into a Raspberry Pi, still verify pin-1 position and the real mating face/height in the physical assembly, and complete ERC/DRC and circuit-level validation.
 
+## BLOCKER — disconnected ground networks (source review 2026-12-04)
+
+The editable PCB JSON assigns **three different nets** where common GND is required:
+
+- Raspberry Pi J1 GND pins: `GND`.
+- MAX98357A U3 pins **3, 11, 15 and exposed pad 17**: `U3_3`.
+- SGP40 U5 pin **2 (VSS)**, pin **4 (n/a, connect to GND)** and exposed pad **7**, plus relevant decoupling returns: `U3_3`.
+- VEML7700 U2 pin **3 (GND)**: `U2_3`.
+
+In the exported design, `U3_3` and `U2_3` are **not assigned to `GND`**. This is a likely electrical design error despite apparently correct visual wire paths. Correct the schematic net names/connections, update PCB connectivity/routing and ground fill, run ERC and DRC, and **regenerate Gerber/BOM/CPL**. Do not treat the currently committed manufacturing exports as production-ready.
+
 ## Checks required before fabrication/assembly
 
 1. **Verify Raspberry Pi 3B+ GPIO alignment and J1 socket mounting orientation.** The placement file specifies bottom-side assembly, which can be intentional, but must agree with physical stacking and the enclosure. Confirm that the female 2×20 connector mates with the correct Pi pins and is the correct board-side orientation.
