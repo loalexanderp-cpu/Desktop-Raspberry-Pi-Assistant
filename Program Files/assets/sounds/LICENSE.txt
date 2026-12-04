@@ -1,0 +1,1 @@
+These seven WAV files were generated specifically for Flow by tools/generate_sounds.py. No third-party recordings, samples or existing songs were used. To the extent any rights exist in the generated audio, it may be used, modified and redistributed without attribution or royalty payments.

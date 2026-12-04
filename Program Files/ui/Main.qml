@@ -17,10 +17,39 @@ ApplicationWindow {
     minimumHeight: 480;
     maximumWidth: 800;
     maximumHeight: 480
-    title: "FLOW | Display emulator V5.4";
+    title: "FLOW | Display emulator V5.11";
     color: "#101419"
     property int page: 0
     property bool showLyrics: false
+    property bool adaptiveColors: false
+    property bool beatBorder: false
+    property string lightMode: "Ambient"
+    property string lightColor: "Album"
+    property int lightIntensity: 65
+    property int bassSensitivity: 85
+    property int dynamicGlow: 75
+    property bool bassDrops: true
+    property bool reactiveLyrics: true
+    property bool syllableKaraoke: false
+    property int manualBpm: 0
+    property int beatOffset: 0
+    property var visualData: spotify.visuals
+    property string visualTrack: sp.trackId || ""
+    property string visualArt: sp.art || ""
+    property var albumPalette: adaptiveColors && visualData.track === visualTrack ? (visualData.palette || []) : []
+    function refreshVisuals() { spotify.loadVisuals(visualTrack, visualArt, adaptiveColors || (beatBorder && lightColor === "Album"), false) }
+    onVisualTrackChanged: refreshVisuals()
+    onVisualArtChanged: refreshVisuals()
+    onAdaptiveColorsChanged: refreshVisuals()
+    onLightColorChanged: refreshVisuals()
+    onBeatBorderChanged: refreshVisuals()
+    property bool censorLyrics: false
+    property string lyricsMode: "Regular"
+    function displayLyric(line) {
+        if (!censorLyrics) return line;
+        return line.replace(/\b(?:motherfuck(?:er|ers|ing)?|fuck(?:s|ed|er|ers|ing)?|shit(?:s|ty|ting)?|bullshit|bitch(?:es|ing)?|asshole(?:s)?|bastard(?:s)?|damn(?:ed|it)?|cunt(?:s)?|dick(?:s)?|piss(?:ed|ing)?|whore(?:s)?|slut(?:s)?|nigg(?:a|as|er|ers)|faggot(?:s)?)\b/gi,
+            function(word) { return Array(word.length + 1).join("#"); });
+    }
     function trackTime(sec) {
         sec=Math.max(0,Math.floor(sec||0));
         return Math.floor(sec/60)+":"+("0"+sec%60).slice(-2)
@@ -32,10 +61,17 @@ ApplicationWindow {
     property double livePosition: sp.position || 0
     onSpChanged: livePosition=sp.position || 0
     Timer {
-        interval: 100;
+        interval: 33;
         repeat:true;
         running:flowWindow.sp.live && flowWindow.sp.playing;
-        onTriggered:flowWindow.livePosition=Math.min(flowWindow.sp.duration,flowWindow.livePosition+100)
+        onTriggered:flowWindow.livePosition=Math.min(flowWindow.sp.duration,flowWindow.livePosition+33)
+    }
+    property int activeLyricIndex: {
+        if (!sp.live) return Math.floor(position/6);
+        var lines=sp.lines || [];
+        var i=-1;
+        for(var j=0;j<lines.length;j++){ if(lines[j].at<=livePosition)i=j; else break; }
+        return i;
     }
     function lyricLine(offset) {
         var lines=sp.lines || [];
@@ -68,7 +104,7 @@ ApplicationWindow {
     property string sound: "Chime"
     property string alarmData: "[]"
     property string clockStyle: "Large"
-    property string accent: "#9ce5c8"
+    property string accent: "#83b9ff"
     property bool showDate: true
     property bool showRoom: true
     property bool showMusic: true
@@ -80,6 +116,20 @@ ApplicationWindow {
     }
     Settings {
         category: "V3";
+        property alias adaptiveColors: flowWindow.adaptiveColors;
+        property alias beatBorder: flowWindow.beatBorder;
+        property alias lightMode: flowWindow.lightMode;
+        property alias lightColor: flowWindow.lightColor;
+        property alias lightIntensity: flowWindow.lightIntensity;
+        property alias bassSensitivity: flowWindow.bassSensitivity;
+        property alias dynamicGlow: flowWindow.dynamicGlow;
+        property alias bassDrops: flowWindow.bassDrops;
+        property alias reactiveLyrics: flowWindow.reactiveLyrics;
+        property alias syllableKaraoke: flowWindow.syllableKaraoke;
+        property alias manualBpm: flowWindow.manualBpm;
+        property alias beatOffset: flowWindow.beatOffset;
+        property alias lyricsMode: flowWindow.lyricsMode;
+        property alias censorLyrics: flowWindow.censorLyrics;
         property alias brightness: flowWindow.brightness;
         property alias autoBright: flowWindow.autoBright;
         property alias night: flowWindow.night;
@@ -438,27 +488,33 @@ ApplicationWindow {
         anchors.centerIn: parent;
         scale: Math.min(flowWindow.width/800,flowWindow.height/480)
         Rectangle {
-            anchors.fill: parent;
-            color: flowWindow.night ? "#080b10" : flowWindow.theme==="Ocean"?"#102530":"#101419"
+            anchors.fill: parent
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+                GradientStop { position: 0; color: flowWindow.albumPalette.length === 4 && !flowWindow.night ? flowWindow.albumPalette[0] : (flowWindow.night ? "#080b10" : "#14243b"); Behavior on color { ColorAnimation { duration: 900 } } }
+                GradientStop { position: 0.55; color: flowWindow.albumPalette.length === 4 && !flowWindow.night ? flowWindow.albumPalette[1] : (flowWindow.night ? "#10151e" : "#293c50"); Behavior on color { ColorAnimation { duration: 900 } } }
+                GradientStop { position: 1; color: flowWindow.albumPalette.length === 4 && !flowWindow.night ? flowWindow.albumPalette[2] : (flowWindow.night ? "#14131d" : flowWindow.theme === "Ocean" ? "#164354" : "#302b46"); Behavior on color { ColorAnimation { duration: 900 } } }
+            }
         }
-        Row {
-            x:24;
-            y:12;
-            spacing:18;
-            Txt {
-                text:"F L O W";
-                font.bold:true;
-                color:flowWindow.accent
-            }
-            Txt {
-                text:flowWindow.timeText(flowWindow.now);
-                color:"#a4b5c5"
-            }
-            Txt {
-                text:"EMULATOR";
-                font.pixelSize:14;
-                color:"#a4b5c5"
-            }
+        Image {
+            anchors.fill: parent
+            source: "../assets/frost.png"
+            opacity: flowWindow.night ? 0.08 : 0.65
+        }
+        Txt {
+            x: 32
+            y: 13
+            text: "flow."
+            font.pixelSize: 22
+            font.weight: Font.DemiBold
+        }
+        Txt {
+            anchors.right: parent.right
+            anchors.rightMargin: 32
+            y: 17
+            text: flowWindow.page === 0 ? "Emulator  ·  " + Math.round(flowWindow.temp) + "°C" : flowWindow.timeText(flowWindow.now)
+            font.pixelSize: 14
+            color: "#c5cfdf"
         }
         Item {
             x:24;
@@ -493,6 +549,7 @@ ApplicationWindow {
             SensorsPage {
                 root: flowWindow
             }
+            SoundPage { root: flowWindow }
             SettingsPage {
                 root: flowWindow
             }
@@ -503,28 +560,50 @@ ApplicationWindow {
                 root: flowWindow
             }
         }
-        Row {
-            x:24;
-            y:420;
-            spacing:8;
-            Repeater{
-                model:["Home","Music","Timer","Watch","Alarms","Sensors","Settings"];
-                Tap{
-                    required property string modelData;
-                    required property int index;
-                    property int targetPage: [0,1,2,8,3,4,5][index];
-                    width:100;
-                    text:modelData;
-                    onClicked:flowWindow.page=targetPage;
-                    opacity:flowWindow.page===targetPage?1:0.65;
-                    background: Rectangle {
-                        radius:12;
-                        color: flowWindow.page===parent.targetPage ? "#365b50" : "#202b32";
-                        border.color: flowWindow.page===parent.targetPage ? "#9ce5c8" : "#35434b"
+        Tile {
+            flow: flowWindow
+            x: 32
+            y: 414
+            width: 736
+            height: 58
+            Row {
+                anchors.centerIn: parent
+                spacing: 4
+                Repeater {
+                    model: ["Home", "Music", "Timer", "Watch", "Alarms", "Sensors", "Settings"]
+                    Button {
+                        id: navButton
+                        required property string modelData
+                        required property int index
+                        property int targetPage: [0,1,2,8,3,4,5][index]
+                        property bool selected: flowWindow.page === targetPage || (targetPage === 1 && flowWindow.page === 10) || (targetPage === 5 && flowWindow.page >= 6 && flowWindow.page <= 7 || targetPage === 5 && flowWindow.page === 9)
+                        width: 98
+                        height: 50
+                        text: modelData
+                        onClicked: { flowWindow.page = targetPage; flowWindow.showLyrics = false }
+                        contentItem: Column {
+                            spacing: 2
+                            NavigationIcon {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                kind: navButton.index
+                                ink: navButton.selected ? flowWindow.accent : "#c5cfdf"
+                            }
+                            Text {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                text: navButton.text
+                                color: "#edf4fa"
+                                font.pixelSize: 12
+                            }
+                        }
+                        background: Rectangle {
+                            radius: 17
+                            color: navButton.selected || navButton.down ? "#26ffffff" : "transparent"
+                        }
                     }
                 }
             }
         }
+        BeatBorder { root: flowWindow; anchors.fill: parent; z: 9 }
         Rectangle {
             anchors.fill:parent;
             enabled:false;

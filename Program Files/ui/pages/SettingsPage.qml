@@ -7,7 +7,7 @@ import "../components"
 Column {
     required property var root
     anchors.fill:parent;
-    spacing:10;
+    spacing:6;
     visible:root.page===5
     Txt{
         text:"SETTINGS";
@@ -72,8 +72,8 @@ Column {
             text:"Alarm sound";
             width:150
         }
-        ComboBox{
-            model:["Chime","Pulse","Soft"];
+        GlassComboBox{
+            model:["Chime","Pulse","Soft","Aurora","Daybreak","Rainlight","Orbit"];
             currentIndex:Math.max(0,model.indexOf(root.sound));
             onActivated:root.sound=currentText;
             implicitHeight:50;
@@ -88,6 +88,12 @@ Column {
             onClicked:audio.stop()
         }
     }
+    Row {
+        spacing: 12
+        Txt { text: "Censor lyrics"; width: 150 }
+        Tap { text: root.censorLyrics ? "On" : "Off"; onClicked: root.censorLyrics = !root.censorLyrics }
+        Txt { text: "Display only"; font.pixelSize: 16 }
+    }
     Row{
         spacing:12;
         Tap{
@@ -95,6 +101,7 @@ Column {
             width:190;
             onClicked:root.page=7
         }
+        Tap { text: "Sound devices"; width: 190; onClicked: root.page=9 }
         Tap{
             text:"Emulator tools";
             width:190;

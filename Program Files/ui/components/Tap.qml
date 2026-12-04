@@ -4,6 +4,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import QtCore
 Button {
+    id: tapButton
     scale: down ? 0.96 : 1;
     Behavior on scale {
         NumberAnimation {
@@ -21,9 +22,12 @@ Button {
         verticalAlignment: Text.AlignVCenter
     }
     background: Rectangle {
-        radius: 12;
-        color: parent.down ? "#426d78" : "#293a43";
+        radius: 16;
+        gradient: Gradient {
+            GradientStop { position: 0; color: tapButton.down ? "#70ffffff" : "#42ffffff" }
+            GradientStop { position: 1; color: "#18ffffff" }
+        }
         border.width: 1;
-        border.color: "#3a4c53"
+        border.color: "#55ffffff"
     }
 }

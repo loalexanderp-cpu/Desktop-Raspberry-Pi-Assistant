@@ -10,10 +10,16 @@ class Spotify(QObject):
     """Manage authorization, polling and playback commands off the UI thread."""
     changed = Signal()
     received = Signal(object)
+    visualsChanged = Signal()
+    visualsReceived = Signal(object)
 
     def __init__(self):
         super().__init__()
         self._state = {'status': 'Demo mode', 'live': False}
+        self._visuals = {}
+        self.visuals_cache = {}
+        self.visuals_pending = set()
+        self.visualsReceived.connect(self.apply_visuals)
         self.busy = False
         self.control_error = ''
         self.pending = None
@@ -33,6 +39,53 @@ class Spotify(QObject):
     @Property('QVariantMap', notify=changed)
     def state(self):
         return self._state
+
+    @Property('QVariantMap', notify=visualsChanged)
+    def visuals(self):
+        return self._visuals
+
+    @Slot(str, str, bool, bool)
+    def loadVisuals(self, track, art, palette_enabled, beat_enabled):
+        key = (track, art, palette_enabled, beat_enabled)
+        self.visuals_key = key
+        if key in self.visuals_cache:
+            self._visuals = self.visuals_cache[key]
+            self.visualsChanged.emit()
+            return
+        self._visuals = {'track': track, 'status': 'Loading' if track else 'No track'}
+        self.visualsChanged.emit()
+        if not track or not (palette_enabled or beat_enabled) or key in self.visuals_pending:
+            return
+        self.visuals_pending.add(key)
+        client = self.client
+
+        def worker():
+            result = {'track': track, 'palette': [], 'beats': [], 'status': 'Unavailable'}
+            if palette_enabled and art:
+                try:
+                    from .visuals import album_palette
+                    result['palette'] = album_palette(art)
+                except Exception:
+                    pass
+            if beat_enabled and client:
+                try:
+                    analysis = client.audio_analysis(track)
+                    result['beats'] = [round(b['start'] * 1000) for b in analysis.get('beats', [])]
+                    result['status'] = 'Synced beats' if result['beats'] else 'Beat data unavailable'
+                except Exception:
+                    result['status'] = 'Beat data unavailable; use manual tempo'
+            self.visualsReceived.emit((key, result))
+        threading.Thread(target=worker, daemon=True).start()
+
+    def apply_visuals(self, payload):
+        key, result = payload
+        self.visuals_pending.discard(key)
+        if len(self.visuals_cache) >= 64:
+            self.visuals_cache.clear()
+        self.visuals_cache[key] = result
+        if getattr(self, 'visuals_key', None) == key:
+            self._visuals = result
+            self.visualsChanged.emit()
 
     def apply(self, data):
         self.busy = False
@@ -144,7 +197,25 @@ class Spotify(QObject):
         lyrics_status = 'No synchronized lyrics available'
         if key:
             lines, lyrics_status = get_lyrics(self.lyrics_cache, key, title, artists, album.get('name', ''), item.get('duration_ms', 0))
-        return {'live': True, 'status': 'Connected' if item else 'Start playback in Spotify', 'title': title, 'artist': artists, 'playing': bool(p.get('is_playing')), 'position': p.get('progress_ms') or 0, 'duration': item.get('duration_ms') or 1, 'art': (album.get('images') or [{}])[0].get('url', ''), 'lines': lines, 'lyricsStatus': lyrics_status, 'trackId': key or '', 'deviceId': (p.get('device') or {}).get('id'), 'restricted': bool((p.get('device') or {}).get('is_restricted')), 'disallows': (p.get('actions') or {}).get('disallows') or {}, 'controlError': self.control_error}
+        return {'live': True, 'status': 'Connected' if item else 'Start playback in Spotify', 'title': title, 'explicit': bool(item.get('explicit')), 'artist': artists, 'playing': bool(p.get('is_playing')), 'position': p.get('progress_ms') or 0, 'duration': item.get('duration_ms') or 1, 'art': (album.get('images') or [{}])[0].get('url', ''), 'lines': lines, 'lyricsStatus': lyrics_status, 'trackId': key or '', 'deviceId': (p.get('device') or {}).get('id'), 'deviceName': (p.get('device') or {}).get('name', ''), 'volume': (p.get('device') or {}).get('volume_percent'), 'supportsVolume': bool((p.get('device') or {}).get('supports_volume')), 'devices': self._state.get('devices', []), 'restricted': bool((p.get('device') or {}).get('is_restricted')), 'disallows': (p.get('actions') or {}).get('disallows') or {}, 'controlError': self.control_error}
+
+    @Slot()
+    def refreshDevices(self):
+        if self.client and (not self.busy):
+
+            def work():
+                return {**self.read(), 'devices': self.client.devices().get('devices', [])}
+            self.run(work)
+
+    @Slot(str)
+    def transferDevice(self, device_id):
+        if self.client and (not self.busy) and device_id:
+
+            def work():
+                self.client.transfer_playback(device_id, force_play=False)
+                time.sleep(0.5)
+                return self.read()
+            self.run(work)
 
     @Slot(str, int)
     def command(self, action, value):
@@ -178,11 +249,12 @@ class Spotify(QObject):
                     self.client.previous_track(device_id=device)
                 elif action == 'seek':
                     self.client.seek_track(value, device_id=device)
+                elif action == 'volume':
+                    self.client.volume(max(0, min(100, value)), device_id=device)
                 self.control_error = ''
             except Exception as e:
                 self.control_error = 'Spotify denied control (403): check Premium and active device' if getattr(e, 'http_status', None) == 403 else str(e)[:160]
                 return {**state, 'controlError': self.control_error, 'commandPending': False}
-            # Spotify may briefly report stale state after accepting a command.
             expected = not state.get('playing') if action == 'toggle' else None
             for delay in (0.25, 0.35, 0.6):
                 time.sleep(delay)

@@ -33,9 +33,16 @@ Column {
         }
         Txt{
             text:root.sp.status||"";
-            width:360;
+            width:270;
             elide:Text.ElideRight;
             font.pixelSize:15
+        }
+        Tap {
+            width: 48
+            height: 44
+            Accessible.name: "Music settings"
+            contentItem: Item { NavigationIcon { anchors.centerIn: parent; kind: 6; ink: "#edf4fa" } }
+            onClicked: root.page = 10
         }
     }
     Row {
@@ -66,11 +73,11 @@ Column {
         Column {
             spacing:6;
             width:590;
-            Txt{
-                text:root.sp.live?root.sp.title:root.tracks[root.track];
-                font.pixelSize:27;
-                width:parent.width;
-                elide:Text.ElideRight
+            Row {
+                width: parent.width
+                spacing: 6
+                ExplicitBadge { id: musicBadge; visible: root.sp.live && !!root.sp.explicit; anchors.verticalCenter: parent.verticalCenter }
+                Txt { text: root.sp.live ? root.sp.title : root.tracks[root.track]; font.pixelSize: 27; width: parent.width - (musicBadge.visible ? 29 : 0); elide: Text.ElideRight }
             }
             Txt{
                 text:root.sp.live?root.sp.artist:"Flow demo · no audio";

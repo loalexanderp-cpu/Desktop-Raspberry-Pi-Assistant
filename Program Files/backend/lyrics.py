@@ -5,7 +5,6 @@ import urllib.request
 import urllib.parse
 from pathlib import Path
 
-
 def get_lyrics(cache, key, title, artists, album, duration):
     import re
     path = Path(__file__).resolve().parents[1] / 'lyrics' / (key + '.lrc')
