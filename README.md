@@ -1,87 +1,62 @@
+# FLOW — A Smarter Desktop Companion
 
-# FLOW - A Smarter Desktop Companion
+FLOW is an open-source desktop companion built around a **Raspberry Pi 3 B+**, a **5-inch touchscreen**, a custom PCB and a 3D-printed enclosure. It brings together music, synchronized lyrics, environmental monitoring and everyday desk tools in one customizable device.
 
-FLOW is an open-source, Raspberry Pi powered assistant combining music playback, weather, environmental monitoring, alarms, timers, stopwatches, and a customisable dashboard into a desktop built device intended for your room, your office desk, or practically anywhere else.
+Designed for **Hack Club Fabricate**, FLOW is a work in progress: the enclosure and PCB have been designed, while manufacturing, assembly, software integration and physical testing are still in progress.
 
-Designed by a teenager for Fabricate by Hack Club, FLOW intends to make it easier to do simpler tasks in the morning, and while working. FLOW features a custom PCB built around the Raspberry Pi 3B+ using Python and QT all encased in a custom enclosure.
+![FLOW enclosure design](image.png)
 
-![FLOW](image.png)
+## What FLOW aims to do
 
----
+| Area | Planned features |
+| --- | --- |
+| **Music** | Spotify integration, synchronized lyrics, album art, playback controls and Bluetooth speaker support |
+| **Environment** | Temperature, humidity, ambient light and VOC-based air-quality monitoring |
+| **Desk tools** | Clock, alarms, timers, stopwatch and customizable home dashboard |
+| **Hardware** | 5-inch capacitive touchscreen, integrated speaker, custom Pi HAT and automatic brightness adjustment |
 
-## Why Build FLOW
+Features listed here are **planned or under development**, not a claim that they have all been hardware-tested.
 
-Most smart displays are expensive and require specialised software, closed ecosystems and cloud services. FLOW aims to provide what most of these displays do whilst being a more customisable alternative for hobbyists to play around with.
+## Explore the project
 
----
+| Folder / file | What's inside |
+| --- | --- |
+| [PCB](PCB/README.md) | **Latest and archived PCB revisions**, EasyEDA source, Gerbers, BOM and assembly notes |
+| [CAD Assembly Files](CAD%20Assembly%20Files) | STEP assembly, printable STL and public Onshape model |
+| [Program Files](Program%20Files/README.md) | Python/Qt interface, backend, assets and setup guidance |
+| [JOURNAL.md](JOURNAL.md) | Design decisions, iterations and progress notes |
+| [BOM](BOM) | General project bill-of-materials notes (the **PCB assembly BOM** lives in the PCB folder) |
 
-## Intended Features
+**Onshape CAD:** [View the FLOW enclosure design](https://cad.onshape.com/documents/a19923de93e3a9ce58d0ade5/w/db23f46e2ba1acf90eaa3629/e/1d0bf7d095fbe5013d2740b2)
 
-Here are some of the features I intend to add to FLOW
+## Hardware design
 
-### Music
+The custom **two-layer Raspberry Pi HAT** is intended to keep the sensors and speaker connection on one compact board instead of relying on loose wiring.
 
-Spotify integration  
-Synchronized lyrics  
-Music playback controls  
-Album artwork and track information  
-Integrated speaker  
-External speaker connectivity through Bluetooth  
+The PCB includes an **SHT40 temperature/humidity sensor**, **VEML7700 ambient-light sensor**, **SGP40 air-quality sensor**, and **MAX98357A I²S amplifier**. A bottom-mounted 40-pin female connector connects the HAT to the Raspberry Pi.
 
-### Environmental Monitoring
+The [PCB folder](PCB/README.md) explains the revision history and remaining pre-manufacturing checks. **Do not treat the current files as fully validated production designs.**
 
-Temperature  
-Humidity  
-Ambient light  
-VOC based air quality sensing  
+The enclosure was designed in Onshape and can be viewed or adapted using the linked CAD files.
 
-### Productivity
+## Software
 
-Timers  
-Alarms  
-Stopwatches  
-Clock  
-Customisable home screen  
+The interface is being developed in **Python with Qt/QML**, with a desktop emulator for testing before deployment to the Raspberry Pi. The intended experience includes music, lyric display, light effects, a dashboard and productivity features.
 
-### System
+See [Program Files/README.md](Program%20Files/README.md) for the current software files and setup information.
 
-5 inch capacitive touchscreen  
-Customisable appearance  
-Automatic brightness adjustment  
-Local storage  
+## Project progress
 
----
+| Phase | Status |
+| --- | --- |
+| Requirements and initial hardware concept | Complete |
+| Enclosure CAD | Designed; physical fit to be tested |
+| PCB layout | Designed; revisions under review |
+| PCB fabrication and assembly | Pending verification / manufacturer confirmation |
+| Software development | In progress |
+| Hardware integration and testing | Not yet completed |
+| Fabricate submission | In preparation |
 
-## Custom PCB
+## Open-source project
 
-FLOW intends to use a custom 2-layer PCB with a Pi-HAT design. The PCB is used for holding all the sensors and mounting hardware for the speaker. It's intent is to lower the amount of wires needed inside and outside of the build. I also used a PCB so everyone who intends to build it doesn't need to know how to solder a whole build together making it easier for people who just want to build the project hassle-free.
-
----
-
-## Project Plan:
-
-### Design
-
-Establish build parameters - Complete  
-Complete BOM - Almost Complete  
-Design PCB - Complete  
-CAD enclosure - Complete  
-
----
-
-### Submit to Fabricate by Hack Club
-
-### Build
-
-Purchase components - Incomplete  
-Assemble - Incomplete  
-Program - Incomplete  
-
-### Testing and Refining
-
-Test display - Incomplete  
-Test hardware - Incomplete  
-Test Wifi connectivity - Incomplete  
-Test external speaker - Incomplete  
-Test spotify - Incomplete  
-Refine minor issues - Incomplete  
+The project files are shared so others can learn from the design and follow its development. See [LICENSE](LICENSE) for the repository's license terms.

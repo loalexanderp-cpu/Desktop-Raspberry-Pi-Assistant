@@ -1,51 +1,51 @@
-# FLOW PCB — revision 1.2 files (4 December 2026)
+# FLOW PCB
 
-**Status: latest uploaded export set; pending validation and PCBWay acceptance.**
+This folder contains the editable EasyEDA designs, manufacturing exports and PCB drawings for the FLOW Raspberry Pi 3B+ HAT.
 
-## Latest revision 1.2
+> **Prototype status:** These files are provided for documentation and review. They have **not** been fully electrically validated or approved for production. Use the same revision's files together; do not mix exports between revisions.
 
-- [Schematic EasyEDA JSON](Source/2026-12-04-r1.2/FLOW-Schematic.json) — uploaded
-- [BOM CSV](Manufacturing/2026-12-04-r1.2/FLOW-BOM.csv) — uploaded
-- [Pick-and-place CSV](Manufacturing/2026-12-04-r1.2/FLOW-PickAndPlace.csv) — uploaded
-- `Manufacturing/2026-12-04-r1.2/FLOW-Gerber.zip` — **manual binary upload required**
-- `Manufacturing/2026-12-04-r1.2/FLOW-PCB-Layout.pdf` — **manual binary upload required**
+## Start here — latest revision
 
-The Gerber ZIP was opened and its internal ZIP CRC verified; it contains 13 files. The new BOM has 12 line items totaling 17 components, and the CPL includes 17 placements. BOM/CPL were converted from UTF-16 tab-separated EasyEDA exports to UTF-8 CSV for repository readability. This consistency check does **not** establish electrical correctness or fabrication readiness.
+**[Revision 1.2 — 4 December 2026](Revisions/r1.2-2026-12-04)**
 
-**No revised editable PCB JSON was supplied with this upload.** The latest editable PCB source still available is [revision 1.1](Source/2026-12-04-r1.1/FLOW-PCB.json). Do not assume it matches the revision 1.2 Gerbers. Upload the actual final PCB JSON from EasyEDA to finish archiving this release.
+| File | Purpose |
+| --- | --- |
+| [Schematic JSON](Revisions/r1.2-2026-12-04/Source/FLOW-Schematic.json) | Editable EasyEDA schematic |
+| [Gerber ZIP](Revisions/r1.2-2026-12-04/Manufacturing/FLOW-Gerber.zip) | PCB fabrication layers and drill files |
+| [BOM CSV](Revisions/r1.2-2026-12-04/Manufacturing/FLOW-BOM.csv) | Component list for assembly |
+| [Pick-and-place CSV](Revisions/r1.2-2026-12-04/Manufacturing/FLOW-PickAndPlace.csv) | Component coordinates, rotations and sides |
+| [PCB layout PDF](Revisions/r1.2-2026-12-04/Documentation/FLOW-PCB-Layout.pdf) | Visual layout reference |
 
-Before authorizing production, confirm the earlier VEML7700 U2 GND / `U2_3` net concern has been resolved, run ERC/DRC, verify the Gerber layers and positions, and ask PCBWay to confirm the new revision replaces all older order files.
+**Missing from revision 1.2:** a matching *editable PCB layout JSON* was not supplied. The latest editable PCB JSON in the repository is from **revision 1.1**, and **must not be assumed to match revision 1.2 manufacturing outputs**.
 
-## Earlier notes
+The December 4 Gerber ZIP and drawing were originally uploaded into the root of `PCB/` and are now filed with r1.2 by filename/date. **Their exact match to the r1.2 BOM and schematic has not been verified.** Confirm in EasyEDA/PCBWay previews before use.
 
-# FLOW PCB — Revision 1.1 (4 December 2026)
+## Revision history
 
-**Status: corrected-ground prototype, pending final verification. Not production-approved.**
+| Revision | Contents | Notes |
+| --- | --- | --- |
+| [r1.2 — 2026-12-04](Revisions/r1.2-2026-12-04) | Schematic, Gerbers, BOM, CPL, layout PDF | Most recent uploaded export set; editable PCB JSON missing |
+| [r1.1 — 2026-12-04](Revisions/r1.1-2026-12-04) | Schematic, PCB JSON, BOM, CPL | Ground corrections reported; no matching Gerber ZIP archived |
+| [Early source — 2026-12-04](Revisions/early-source-2026-12-04) | Schematic and PCB JSON | Initial editable source snapshot |
+| [r1.0 — 2026-12-02](Revisions/r1.0-2026-12-02) | Gerbers, BOM, CPL, layout PDF | Earlier manufacturing export; **obsolete** |
 
-This directory contains the latest EasyEDA exports provided for the FLOW Raspberry Pi 3B+ HAT. Earlier revision files remain in the dated 2026-12-02 and 2026-12-04 paths and Git history.
+All previous filenames and revisions remain recoverable through Git history. The folder paths have been reorganized for easier browsing.
 
-## Revised editable sources
-- [FLOW Schematic JSON](Source/2026-12-04-r1.1/FLOW-Schematic.json)
-- [FLOW PCB JSON](Source/2026-12-04-r1.1/FLOW-PCB.json)
+## Before ordering or assembling
 
-## Revised manufacturing data
-- [BOM CSV](Manufacturing/2026-12-04-r1.1/FLOW-BOM.csv)
-- [Pick-and-place CSV](Manufacturing/2026-12-04-r1.1/FLOW-PickAndPlace.csv)
+1. Open the **latest schematic and matching PCB design in EasyEDA**, check every power/ground net, and run the electrical and design-rule checks (ERC/DRC).
+2. **Verify the VEML7700 (U2) ground connection.** An earlier PCB source assigned its ground pad to `U2_3` rather than `GND`. It has not been demonstrated that this is corrected in r1.2.
+3. Confirm the **bottom-mounted J1 40-pin socket** mates with the Raspberry Pi in the intended orientation, with pin 1, 3.3 V, 5 V and ground correctly aligned.
+4. Repour copper fills and export a **fresh, consistent** set of Gerbers/BOM/pick-and-place data from the final design. Check PCBWay's fabrication and assembly previews.
+5. Ensure PCBWay has acknowledged that the new manufacturing files **replace the previous version** before approving production.
 
-**Gerber ZIP is not yet uploaded for revision 1.1**: the original `Flow_Gerber_File.zip` attachment was inspected but the GitHub connection could not transfer its raw binary contents. The user must manually add it as `Manufacturing/2026-12-04-r1.1/FLOW-Gerber.zip`. Do not use the earlier December 2 Gerber for revision 1.1.
+The BOM and pick-and-place exports in r1.2 contain 17 placements across 12 BOM line items. This is a file consistency check, **not** confirmation that the board will work or is safe to power.
 
-## Review summary
-- Corrected source files are valid EasyEDA JSON.
-- The updated Gerber ZIP was readable and passed ZIP archive integrity checking; it contains 13 Gerber/drill/document entries.
-- Revised BOM lists 17 placed components in 12 line items; CPL lists 17 placements. Both were exported as UTF-16 tab-separated files and normalized to UTF-8 comma-separated CSV for GitHub.
-- Revised PCB source: U3 amplifier GND pads 3, 11, 15 and 17, and U5 SGP40 ground pads 2, 4 and 7 now belong to `GND`, fixing the earlier separate `U3_3` net.
-- **Remaining concern: VEML7700 U2 pad 3 (GND) is still named `U2_3`, not `GND`.** A connected copper path between these nets is not demonstrated in the source. Confirm and correct this in EasyEDA before manufacturing.
-- Raspberry Pi J1 40-way socket uses a bottom-mounted reversed positional mapping; do not compare its pad numbering directly to Pi physical pin numbers. Physically verify mating direction/pin 1.
-- A successful ZIP integrity check and component consistency check do not constitute an electrical/ERC/DRC sign-off.
+## Assembly notes
 
-## Before PCBWay production
-1. Resolve/check the `U2_3` versus `GND` connection.
-2. Run EasyEDA ERC/DRC, check unconnected ratsnest, and repour GND polygons.
-3. Re-export Gerbers/BOM/CPL **from the same final revision**.
-4. Inspect PCBWay layer, drill, orientation, assembly and component preview.
-5. Request explicit confirmation from PCBWay that the latest revised files supersede the previous quote/order files.
+- The ICs and sensors are on the top side; the **J1 2×20 female GPIO socket is bottom-mounted**.
+- **CN1** is a through-hole JST-PH 2-pin connector for the speaker; check whether through-hole installation is included in the assembly quote.
+- Sensitive devices include **SHT40, VEML7700, MAX98357A and SGP40**. Ask the assembler to observe correct orientation and device-specific handling requirements, especially keeping sensor ports free of flux and contamination.
+- Do not approve substitutions or unusual component orientations without checking the manufacturer part numbers and footprints.
+
+For the overall project, see the [main README](../../README.md).
