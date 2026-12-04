@@ -26,6 +26,12 @@ These source exports are two days later than the manufacturing exports. Componen
 - Board outline from Gerber: approximately 65 × 56 mm. Drill output contains four corner non-plated holes, two other 3 mm non-plated holes, plated vias, and through-hole header/connector drill positions.
 - The SGP40 (U5) is present in BOM and placement; its BOM unit price is blank.
 
+## CRITICAL: Raspberry Pi GPIO header pinout mismatch — HOLD MANUFACTURE
+
+The exported PCB footprint for J1 has **pad 1 on GND, pad 39 on 3V3 and pad 40 on 5V**. A standard Raspberry Pi 3B+ physical 40-pin header instead uses **pin 1 = 3V3, pin 39 = GND, pin 40 = GPIO21**, so the supplied electrical mapping is **not a standard GPIO pinout as numbered**. The mismatch appears in the schematic too. **Do not order/assemble/plug the PCB into a Raspberry Pi until the complete 40-pin net mapping, board face, and orientation have been corrected and reverified.** This could damage the Pi and connected components.
+
+The 4 December editable source files must be treated as unapproved prototype data. Also verify whether the 2 December manufacturing files share this issue; matching source timestamps is not enough.
+
 ## Checks required before fabrication/assembly
 
 1. **Verify Raspberry Pi 3B+ GPIO alignment and J1 socket mounting orientation.** The placement file specifies bottom-side assembly, which can be intentional, but must agree with physical stacking and the enclosure. Confirm that the female 2×20 connector mates with the correct Pi pins and is the correct board-side orientation.
