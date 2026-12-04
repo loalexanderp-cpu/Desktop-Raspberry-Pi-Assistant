@@ -3,7 +3,7 @@ title: "Desktop Raspberry Pi Assistant"
 github: "Desktop-Raspbeberry-Pi-Assistant"
 description: "I am making a mini desktop assistant able to stream music, check the weather, and set alarms."
 created_at: "2026-22-11"
-total_time: "64h 6m"
+total_time: "75h 12m"
 ---
 
 # PCB Planning
@@ -284,3 +284,21 @@ Currently the actual PCB Gerber files have been approved and the assembly files 
 ![](https://fabricate.hackclub-assets.com/817eb6456fe0aaf0c5233c89b119be983b7bf8dc311111684ce0036c5be91223/image-png/image.png)
 
 **Total time spent: 2h**
+
+# December 4, 2026: Design Review Finalisation
+<!-- fabricate:entry 4653 -->
+
+Today I basically finalised everything and put it all into the repo. All BOM, CAD, and PCB files are now in the repo. I also updated the code with more features including my own design of Tesla's Lightsync now improved by using the speaker output to identify sharper beats. I also got my friends to review the schematic designs as well as the CAD designs. 
+
+## PCB Wiring Error ##
+
+With those sanity checks I also realised that my wiring had parts of the ground loop not connected to the ground symbol. I fixed this and then updated all the files as well.
+
+## PCBWay Update ##
+
+I also recieved an update on my quote. The PCBA needs to be approved but the PCB itself is awaiting for payment.
+
+![](https://fabricate.hackclub-assets.com/c99cdd9452d6a23bf18880daa80f1500ff3b89ffdad99cd684eac4d88c055577/image-png/image.png)
+
+**Total time spent: 11h 6m**
+
